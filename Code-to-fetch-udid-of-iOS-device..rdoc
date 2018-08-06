@@ -3,7 +3,7 @@ Ruby code:
 
   #!/usr/bin/ruby
   deviceName = ARGV[0]
-  def get_udid(device_name)
+  def get_udid(deviceName)
   devices = `/usr/bin/instruments -s devices`
   device_list = devices.split("\n")
   device_list.each do |device|
@@ -13,9 +13,7 @@ Ruby code:
     return match_data[:uuid]
     end
   end
-  puts get_udid(device_name)
-
-
+  puts get_udid(deviceName)
 
 
 
@@ -24,7 +22,7 @@ Ruby code:
 
 Copy the above code in a file and save with .rb extension
 
-To fetch udid, enter below command in terminal along with you device name
+To fetch udid, enter below command in terminal along with you device name (case sensitive)
 
 
 === ruby get_udid.rb 'iPhone 7'
