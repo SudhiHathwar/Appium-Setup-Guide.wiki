@@ -4,9 +4,9 @@ Ruby code:
   #!/usr/bin/ruby
   deviceName = ARGV[0]
   def get_udid(deviceName)
-  devices = `/usr/bin/instruments -s devices`
-  device_list = devices.split("\n")
-  device_list.each do |device|
+  allDevices = `/usr/bin/instruments -s devices`
+  deviceList = allDevices.split("\n")
+  deviceList.each do |device|
     match_data = /(?<deviceName>.*) \((?<os>.*)\) \[(?<uuid>.*)\]/.match(device)
     next if match_data.nil?
     next unless match_data[:deviceName].eql? deviceName
@@ -14,8 +14,6 @@ Ruby code:
     end
   end
   puts get_udid(deviceName)
-
-
 
 
 
